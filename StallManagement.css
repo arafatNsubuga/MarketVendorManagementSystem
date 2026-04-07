@@ -1,0 +1,386 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-green: #2d5016;
+    --light-bg: #f5f5f5;
+    --white: #ffffff;
+    --text-dark: #333333;
+    --text-light: #666666;
+    --border-color: #e0e0e0;
+    --available-green: #d4f4dd;
+    --occupied-blue: #d6e8f7;
+    --maintenance-orange: #ffe8cc;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+}
+
+.stall-management-page {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* PAGE HEADER */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    gap: 20px;
+}
+
+.header-content h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+}
+
+.header-content p {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.add-stall-btn {
+    background: var(--primary-green);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(45, 80, 22, 0.15);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.add-stall-btn:hover {
+    background: #1f3d1f;
+    box-shadow: 0 6px 16px rgba(45, 80, 22, 0.25);
+}
+
+/* FILTER TABS */
+.filter-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.filter-tab {
+    background: var(--white);
+    border: 2px solid var(--border-color);
+    border-radius: 24px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-tab:hover {
+    border-color: var(--primary-green);
+    color: var(--primary-green);
+}
+
+.filter-tab.active {
+    background: var(--primary-green);
+    color: var(--white);
+    border-color: var(--primary-green);
+}
+
+.filter-tab .count {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* STALLS GRID */
+.stalls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.stall-card {
+    background: var(--white);
+    border-radius: 14px;
+    border: 2px solid var(--border-color);
+    padding: 20px;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.stall-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Stall Card Variants */
+.stall-available {
+    border-left: 4px solid #4caf50;
+    background: linear-gradient(135deg, var(--white) 0%, rgba(76, 175, 80, 0.02) 100%);
+}
+
+.stall-occupied {
+    border-left: 4px solid #2196f3;
+    background: linear-gradient(135deg, var(--white) 0%, rgba(33, 150, 243, 0.02) 100%);
+}
+
+.stall-maintenance {
+    border-left: 4px solid #ff9800;
+    background: linear-gradient(135deg, var(--white) 0%, rgba(255, 152, 0, 0.02) 100%);
+}
+
+/* STALL HEADER */
+.stall-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.stall-id {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-green);
+    margin: 0;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.status-badge.available {
+    background: #c8e6c9;
+    color: #2e7d32;
+}
+
+.status-badge.occupied {
+    background: #bbdefb;
+    color: #1565c0;
+}
+
+.status-badge.maintenance {
+    background: #ffe0b2;
+    color: #e65100;
+}
+
+/* STALL BLOCK */
+.stall-block {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+/* STALL DETAILS */
+.stall-details {
+    flex: 1;
+    margin-bottom: 16px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row .label {
+    font-size: 12px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.detail-row .value {
+    font-size: 13px;
+    color: var(--text-dark);
+    font-weight: 500;
+    text-align: right;
+}
+
+.detail-row .value.amount {
+    color: var(--primary-green);
+    font-weight: 700;
+}
+
+.detail-row .value.vendor {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* STALL ACTIONS */
+.stall-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 10px 12px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-transform: capitalize;
+}
+
+.edit-btn {
+    border-color: #ddd;
+    background: var(--white);
+    color: var(--text-dark);
+}
+
+.edit-btn:hover {
+    border-color: var(--primary-green);
+    background: #f0f5ed;
+    color: var(--primary-green);
+}
+
+.maintain-btn {
+    border-color: #ffb74d;
+    background: rgba(255, 183, 77, 0.1);
+    color: #ff9800;
+}
+
+.maintain-btn:hover {
+    background: rgba(255, 183, 77, 0.2);
+    border-color: #ff9800;
+}
+
+.delete-btn {
+    border-color: #e0e0e0;
+    background: var(--white);
+    color: var(--text-light);
+    flex-basis: auto;
+    min-width: 40px;
+}
+
+.delete-btn:hover {
+    border-color: #f44336;
+    color: #f44336;
+    background: #ffebee;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1200px) {
+    .stalls-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .stall-management-page {
+        padding: 16px;
+    }
+
+    .page-header {
+        flex-direction: column;
+    }
+
+    .add-stall-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .filter-tabs {
+        flex-direction: column;
+    }
+
+    .filter-tab {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .stalls-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 16px;
+    }
+
+    .stall-card {
+        padding: 16px;
+    }
+
+    .stall-id {
+        font-size: 20px;
+    }
+
+    .action-btn {
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stall-management-page {
+        padding: 12px;
+    }
+
+    .page-header h1 {
+        font-size: 24px;
+    }
+
+    .stalls-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stall-card {
+        padding: 14px;
+    }
+
+    .stall-header {
+        margin-bottom: 10px;
+    }
+
+    .detail-row {
+        padding: 8px 0;
+        font-size: 12px;
+    }
+
+    .stall-actions {
+        flex-direction: column;
+    }
+
+    .action-btn {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .delete-btn {
+        flex-basis: 100%;
+    }
+}

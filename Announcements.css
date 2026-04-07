@@ -1,0 +1,260 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+.announcements-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.announcements-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.header-content h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 6px;
+}
+
+.header-content p {
+    font-size: 14px;
+    color: #6c757d;
+}
+
+.mark-read-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    background-color: white;
+    color: #2d7a4a;
+    border: 2px solid #2d7a4a;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mark-read-btn:hover {
+    background-color: #2d7a4a;
+    color: white;
+}
+
+.announcement-count {
+    margin-bottom: 18px;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #2d7a4a;
+    color: white;
+    font-weight: 700;
+    margin-right: 10px;
+}
+
+.announcement-list {
+    display: grid;
+    gap: 20px;
+}
+
+.announcement-card {
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.08);
+    border-left: 6px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.announcement-card:hover {
+    transform: translateY(-2px);
+}
+
+.announcement-card.unread {
+    border-left-color: #f39c12;
+    background-color: #fffefc;
+}
+
+.announcement-card.read {
+    border-left-color: #d4edda;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #212529;
+    line-height: 1.2;
+}
+
+.badges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tag.closure {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.tag.rule {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.tag.event {
+    background-color: #d4edda;
+    color: #0f5132;
+}
+
+.tag.new {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.card-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.card-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-meta i {
+    color: #2d7a4a;
+}
+
+.card-description {
+    color: #495057;
+    line-height: 1.75;
+    margin-bottom: 18px;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.open-details {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #2d7a4a;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.open-details i {
+    transition: transform 0.3s ease;
+}
+
+.announcement-card.expanded .open-details i {
+    transform: rotate(90deg);
+}
+
+.details-panel {
+    display: none;
+    color: #495057;
+    line-height: 1.75;
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #e9ecef;
+}
+
+.announcement-card.expanded .details-panel {
+    display: block;
+}
+
+.details-panel strong {
+    color: #212529;
+}
+
+@media (max-width: 768px) {
+    .announcements-container {
+        padding: 20px 15px;
+    }
+
+    .announcements-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mark-read-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .announcement-count {
+        margin-bottom: 14px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .announcement-card {
+        padding: 20px;
+    }
+
+    .card-top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .card-title {
+        font-size: 18px;
+    }
+}

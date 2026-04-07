@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Stall - MVMS</title>
+    <link rel="stylesheet" href="BookStall.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bookstall-container">
+        <!-- Page Header -->
+        <div class="bookstall-header">
+            <div class="header-content">
+                <h1>Book a Stall</h1>
+                <p>Browse and book available market stalls</p>
+            </div>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="search-filter-section">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by stall number or block...">
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="block-a">Block A</button>
+                <button class="filter-btn" data-filter="block-b">Block B</button>
+                <button class="filter-btn" data-filter="block-d">Block D</button>
+            </div>
+        </div>
+
+        <!-- Stalls Grid -->
+        <div class="stalls-grid" id="stallsGrid">
+            <!-- Stall cards will be inserted here by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <i class="fas fa-search"></i>
+            <h2>No stalls found</h2>
+            <p>Try adjusting your search or filter criteria</p>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book Stall</h2>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="stall-summary" id="stallSummary">
+                    <!-- Stall details will be inserted here -->
+                </div>
+
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="bookingDuration">Booking Duration (days)</label>
+                        <input type="number" id="bookingDuration" class="form-control" min="1" max="365" value="30" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingStartDate">Start Date</label>
+                        <input type="date" id="bookingStartDate" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingPurpose">Purpose of Use</label>
+                        <select id="bookingPurpose" class="form-control" required>
+                            <option value="">Select purpose...</option>
+                            <option value="daily">Daily Trading</option>
+                            <option value="weekly">Weekly Trading</option>
+                            <option value="event">Event/Seasonal</option>
+                            <option value="storage">Storage Only</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bookingNotes">Additional Notes</label>
+                        <textarea id="bookingNotes" class="form-control" rows="3" placeholder="Any special requirements or notes..."></textarea>
+                    </div>
+
+                    <div class="cost-summary">
+                        <div class="cost-row">
+                            <span>Daily Rate:</span>
+                            <span id="costDailyRate">UGX 0</span>
+                        </div>
+                        <div class="cost-row">
+                            <span>Duration:</span>
+                            <span id="costDuration">0 days</span>
+                        </div>
+                        <div class="cost-row total">
+                            <span>Total Cost:</span>
+                            <span id="costTotal">UGX 0</span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBooking">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <script src="BookStall.js"></script>
+</body>
+</html>

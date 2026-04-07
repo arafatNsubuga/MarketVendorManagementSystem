@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard - Market Vendor Management System</title>
+    <link rel="stylesheet" href="Vendordashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <div class="nav-brand">
+            <button class="mobile-menu-toggle-navbar" id="menuToggleNavbar">
+                <i class="fas fa-bars"></i>
+            </button>
+            <img src="pics/Market Vendor Manage.png" alt="MVMS" class="brand-logo">
+            <div class="brand-text">
+                <p class="brand-title">MVMS</p>
+                <p class="brand-subtitle">Mbarara City</p>
+            </div>
+        </div>
+        
+        <div class="nav-center">
+            <div class="breadcrumb">
+                <span class="breadcrumb-item">Vendor Dashboard</span>
+                <i class="fas fa-chevron-right"></i>
+                <span class="breadcrumb-current" id="currentPageBreadcrumb">My Dashboard</span>
+            </div>
+        </div>
+        
+        <div class="nav-right">
+            <button class="notification-bell" id="notificationBtn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">1</span>
+            </button>
+            <div class="profile-section">
+                <span class="profile-avatar">S</span>
+                <div class="profile-info">
+                    <p class="profile-name">Sarah Nakato</p>
+                    <p class="profile-id">VND001</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="https://picsum.photos/seed/vendor-info/60/60.jpg" alt="Vendor" class="vendor-image">
+                <div class="vendor-details">
+                    <h3>Sarah Nakato</h3>
+                    <p>Vendor</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item active">
+                        <a href="#" class="nav-link" data-page="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>My Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="profile">
+                            <i class="fas fa-user"></i>
+                            <span>My Profile</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="book-stall">
+                            <i class="fas fa-store"></i>
+                            <span>Book Stall</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="payment-history">
+                            <i class="fas fa-history"></i>
+                            <span>Payment History</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="compliance">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>My Compliance</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-page="announcements">
+                            <i class="fas fa-bullhorn"></i>
+                            <span>Announcements</span>
+                            <span class="nav-badge">3</span>
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="logout-section">
+                    <div class="logout-divider"></div>
+                    <a href="#" class="nav-link logout-link" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Logout</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <iframe id="contentFrame" src="" class="content-frame"></iframe>
+            <div class="welcome-message" id="welcomeMessage">
+                <h2>Welcome to Your Dashboard</h2>
+                <p>Select an option from the sidebar to get started.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="Vendordashboard.js"></script>
+</body>
+</html>

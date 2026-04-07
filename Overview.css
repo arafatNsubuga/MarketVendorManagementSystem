@@ -1,0 +1,370 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-green: #2d5016;
+    --light-bg: #f5f5f5;
+    --white: #ffffff;
+    --text-dark: #333333;
+    --text-light: #666666;
+    --border-color: #e0e0e0;
+    --success-green: #27ae60;
+    --blue: #1976d2;
+    --orange: #f39c12;
+    --red: #d32f2f;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+}
+
+.overview-page {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* PAGE HEADER */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+}
+
+.header-content h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.header-content p {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+.header-date {
+    font-size: 14px;
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+/* SUMMARY CARDS */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.summary-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+}
+
+.summary-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.summary-card.active-vendors {
+    border-left-color: var(--success-green);
+}
+
+.summary-card.stalls-occupied {
+    border-left-color: var(--blue);
+}
+
+.summary-card.total-revenue {
+    border-left-color: var(--success-green);
+}
+
+.summary-card.non-compliant {
+    border-left-color: var(--red);
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.summary-card.active-vendors .card-icon {
+    background: #e8f5e9;
+    color: var(--success-green);
+}
+
+.summary-card.stalls-occupied .card-icon {
+    background: #e3f2fd;
+    color: var(--blue);
+}
+
+.summary-card.total-revenue .card-icon {
+    background: #e8f5e9;
+    color: var(--success-green);
+}
+
+.summary-card.non-compliant .card-icon {
+    background: #ffebee;
+    color: var(--red);
+}
+
+.card-content {
+    flex: 1;
+}
+
+.card-label {
+    font-size: 12px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.card-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.card-subtitle {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* SECTION CONTAINER */
+.section-container {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.section-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-title-wrapper i {
+    font-size: 18px;
+    color: var(--orange);
+}
+
+.section-header h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.view-all-link {
+    font-size: 13px;
+    color: var(--primary-green);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.view-all-link:hover {
+    color: #215009;
+}
+
+/* PENDING VENDORS SECTION */
+.pending-vendors-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.vendor-approval-card {
+    background: #f8f8f8;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid var(--orange);
+}
+
+.vendor-info {
+    flex: 1;
+}
+
+.vendor-info h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.vendor-info p {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.vendor-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-approve,
+.btn-reject {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-approve {
+    background: var(--success-green);
+    color: var(--white);
+}
+
+.btn-approve:hover {
+    background: #229954;
+    box-shadow: 0 2px 8px rgba(39, 174, 96, 0.3);
+}
+
+.btn-reject {
+    background: var(--red);
+    color: var(--white);
+}
+
+.btn-reject:hover {
+    background: #b71c1c;
+    box-shadow: 0 2px 8px rgba(211, 47, 47, 0.3);
+}
+
+/* RECENT PAYMENTS SECTION */
+.recent-payments-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.payment-row:hover {
+    background: #f8f8f8;
+    margin: -2px -8px;
+    padding: 14px 8px;
+    border-radius: 6px;
+}
+
+.payment-row:last-child {
+    border-bottom: none;
+}
+
+.payment-info {
+    flex: 1;
+}
+
+.payment-vendor {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+}
+
+.payment-stall {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.payment-details {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.payment-amount {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--success-green);
+    min-width: 100px;
+    text-align: right;
+}
+
+.payment-method {
+    font-size: 12px;
+    color: var(--text-light);
+    min-width: 80px;
+    text-align: right;
+}
+
+.payment-date {
+    font-size: 12px;
+    color: var(--text-light);
+    min-width: 80px;
+    text-align: right;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1200px) {
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .payment-details {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
+    }
+
+    .vendor-actions {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Management - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="AdminPayments.css">
+</head>
+<body>
+    <div class="payments-management-page">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-content">
+                <h1>Payment Management</h1>
+                <p>Track and verify vendor payments</p>
+            </div>
+            <button class="print-report-btn" onclick="printReport()">
+                <i class="fas fa-print"></i>
+                Print Report
+            </button>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-section">
+            <div class="summary-card revenue-card">
+                <div class="card-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Total Verified Revenue</div>
+                    <p class="card-value">UGX 1,500,000</p>
+                </div>
+            </div>
+
+            <div class="summary-card pending-card">
+                <div class="card-icon">
+                    <i class="fas fa-hourglass-half"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Pending Verification</div>
+                    <p class="card-value">2</p>
+                </div>
+            </div>
+
+            <div class="summary-card verified-card">
+                <div class="card-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Verified Payments</div>
+                    <p class="card-value">3</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">
+                All <span class="count">(5)</span>
+            </button>
+            <button class="filter-tab" data-filter="verified">
+                Verified <span class="count">(3)</span>
+            </button>
+            <button class="filter-tab" data-filter="pending">
+                Pending <span class="count">(2)</span>
+            </button>
+            <button class="filter-tab" data-filter="failed">
+                Failed <span class="count">(0)</span>
+            </button>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by vendor name, payment ID, or stall...">
+            </div>
+        </div>
+
+        <!-- Payments Table -->
+        <div class="table-section">
+            <div class="table-responsive">
+                <table class="payments-table">
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Vendor</th>
+                            <th>Stall</th>
+                            <th>Amount</th>
+                            <th>Method</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentsTableBody">
+                        <!-- Will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="AdminPayments.js"></script>
+</body>
+</html>

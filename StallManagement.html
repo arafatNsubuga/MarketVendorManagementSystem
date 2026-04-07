@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stall Management - MVMS</title>
+    <link rel="stylesheet" href="StallManagement.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="stall-management-page">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-content">
+                <h1>Stall Management</h1>
+                <p>Manage market stalls and availability</p>
+            </div>
+            <button class="add-stall-btn" id="addStallBtn">
+                <i class="fas fa-plus"></i> Add Stall
+            </button>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">
+                All <span class="count">(8)</span>
+            </button>
+            <button class="filter-tab" data-filter="available">
+                Available <span class="count">(4)</span>
+            </button>
+            <button class="filter-tab" data-filter="occupied">
+                Occupied <span class="count">(3)</span>
+            </button>
+            <button class="filter-tab" data-filter="maintenance">
+                Maintenance <span class="count">(1)</span>
+            </button>
+        </div>
+
+        <!-- Stalls Grid -->
+        <section class="stalls-grid" id="stallsGrid">
+            <!-- A-01 -->
+            <div class="stall-card stall-available" data-status="available" data-stall="A-01">
+                <div class="stall-header">
+                    <h3 class="stall-id">A-01</h3>
+                    <span class="status-badge available">available</span>
+                </div>
+                <p class="stall-block">Block A</p>
+                
+                <div class="stall-details">
+                    <div class="detail-row">
+                        <span class="label">Location</span>
+                        <span class="value">Main Block, Row A</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Size</span>
+                        <span class="value">3x4m</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Daily Rate</span>
+                        <span class="value amount">UGX 15,000</span>
+                    </div>
+                </div>
+
+                <div class="stall-actions">
+                    <button class="action-btn edit-btn" data-action="edit" title="Edit">
+                        <i class="fas fa-pen"></i> Edit
+                    </button>
+                    <button class="action-btn maintain-btn" data-action="maintain" title="Maintain">
+                        <i class="fas fa-wrench"></i> Maintain
+                    </button>
+                    <button class="action-btn delete-btn" data-action="delete" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- A-12 -->
+            <div class="stall-card stall-occupied" data-status="occupied" data-stall="A-12">
+                <div class="stall-header">
+                    <h3 class="stall-id">A-12</h3>
+                    <span class="status-badge occupied">occupied</span>
+                </div>
+                <p class="stall-block">Block A</p>
+                
+                <div class="stall-details">
+                    <div class="detail-row">
+                        <span class="label">Location</span>
+                        <span class="value">Main Block, Row A</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Size</span>
+                        <span class="value">3x4m</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Daily Rate</span>
+                        <span class="value amount">UGX 15,000</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Vendor</span>
+                        <span class="value vendor">Sarah Nakato</span>
+                    </div>
+                </div>
+
+                <div class="stall-actions">
+                    <button class="action-btn edit-btn" data-action="edit" title="Edit">
+                        <i class="fas fa-pen"></i> Edit
+                    </button>
+                    <button class="action-btn maintain-btn" data-action="maintain" title="Maintain">
+                        <i class="fas fa-wrench"></i> Maintain
+                    </button>
+                    <button class="action-btn delete-btn" data-action="delete" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- B-07 -->
+            <div class="stall-card stall-occupied" data-status="occupied" data-stall="B-07">
+                <div class="stall-header">
+                    <h3 class="stall-id">B-07</h3>
+                    <span class="status-badge occupied">occupied</span>
+                </div>
+                <p class="stall-block">Block B</p>
+                
+                <div class="stall-details">
+                    <div class="detail-row">
+                        <span class="label">Location</span>
+                        <span class="value">East Wing, Row B</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Size</span>
+                        <span class="value">4x5m</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Daily Rate</span>
+                        <span class="value amount">UGX 20,000</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Vendor</span>
+                        <span class="value vendor">Grace Asiimwe</span>
+                    </div>
+                </div>
+
+                <div class="stall-actions">
+                    <button class="action-btn edit-btn" data-action="edit" title="Edit">
+                        <i class="fas fa-pen"></i> Edit
+                    </button>
+                    <button class="action-btn maintain-btn" data-action="maintain" title="Maintain">
+                        <i class="fas fa-wrench"></i> Maintain
+                    </button>
+                    <button class="action-btn delete-btn" data-action="delete" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- B-15 -->
+            <div class="stall-card stall-available" data-status="available" data-stall="B-15">
+                <div class="stall-header">
+                    <h3 class="stall-id">B-15</h3>
+                    <span class="status-badge available">available</span>
+                </div>
+                <p class="stall-block">Block B</p>
+                
+                <div class="stall-details">
+                    <div class="detail-row">
+                        <span class="label">Location</span>
+                        <span class="value">East Wing, Row B</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Size</span>
+                        <span class="value">4x5m</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Daily Rate</span>
+                        <span class="value amount">UGX 20,000</span>
+                    </div>
+                </div>
+
+                <div class="stall-actions">
+                    <button class="action-btn edit-btn" data-action="edit" title="Edit">
+                        <i class="fas fa-pen"></i> Edit
+                    </button>
+                    <button class="action-btn maintain-btn" data-action="maintain" title="Maintain">
+                        <i class="fas fa-wrench"></i> Maintain
+                    </button>
+                    <button class="action-btn delete-btn" data-action="delete" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- C-03 -->
+            <div class="stall-card stall-occupied" data-status="occupied" data-stall="C-03">
+                <div class="stall-header">
+                    <h3 class="stall-id">C-03</h3>
+                    <span class="status-badge occupied">occupied</span>
+                </div>
+                <p class="stall-block">Block C</p>
+                
+                <div class="stall-details">
+                    <div class="detail-row">
+                        <span class="label">Location</span>
+                        <span class="value">West Wing, Row C</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Size</span>
+                        <span class="value">5x6m</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Daily Rate</span>
+                        <span class="value amount">UGX 25,000</span>
+                    </div>
+                </div>
+
+                <div class="stall-actions">
+                    <button class="action-btn edit-btn" data-action="edit" title="Edit">
+                        <i class="fas fa-pen"></i> Edit
+                    </button>
+                    <button class="action-btn maintain-btn" data-action="maintain" title="Maintain">
+                        <i class="fas fa-wrench"></i> Maintain
+                    </button>
+                    <button class="action-btn delete-btn" data-action="delete" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- C-08 -->
+            <div class="stall-card stall-maintenance" data-status="maintenance" data-stall="C-08">
+                <div class="stall-header">
+                    <h3 class="stall-id">C-08</h3>
+                    <span class="status-badge maintenance">maintenance</span>
+                </div>
+                <p class="stall-block">Block C</p>
+                
+                <div class="stall-details">
+                    <div class="detail-row">
+                        <span class="label">Location</span>
+                        <span class="value">West Wing, Row C</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Size</span>
+                        <span class="value">3x4m</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Daily Rate</span>
+                        <span class="value amount">UGX 15,000</span>
+                    </div>
+                </div>
+
+                <div class="stall-actions">
+                    <button class="action-btn edit-btn" data-action="edit" title="Edit">
+                        <i class="fas fa-pen"></i> Edit
+                    </button>
+                    <button class="action-btn maintain-btn" data-action="maintain" title="Maintain">
+                        <i class="fas fa-wrench"></i> Maintain
+                    </button>
+                    <button class="action-btn delete-btn" data-action="delete" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- D-01 -->
+            <div class="stall-card stall-available" data-status="available" data-stall="D-01">
+                <div class="stall-header">
+                    <h3 class="stall-id">D-01</h3>
+                    <span class="status-badge available">available</span>
+                </div>
+                <p class="stall-block">Block D</p>
+                
+                <div class="stall-details">
+                    <div class="detail-row">
+                        <span class="label">Location</span>
+                        <span class="value">North Block, Row D</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Size</span>
+                        <span class="value">6x8m</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Daily Rate</span>
+                        <span class="value amount">UGX 35,000</span>
+                    </div>
+                </div>
+
+                <div class="stall-actions">
+                    <button class="action-btn edit-btn" data-action="edit" title="Edit">
+                        <i class="fas fa-pen"></i> Edit
+                    </button>
+                    <button class="action-btn maintain-btn" data-action="maintain" title="Maintain">
+                        <i class="fas fa-wrench"></i> Maintain
+                    </button>
+                    <button class="action-btn delete-btn" data-action="delete" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- D-09 -->
+            <div class="stall-card stall-available" data-status="available" data-stall="D-09">
+                <div class="stall-header">
+                    <h3 class="stall-id">D-09</h3>
+                    <span class="status-badge available">available</span>
+                </div>
+                <p class="stall-block">Block D</p>
+                
+                <div class="stall-details">
+                    <div class="detail-row">
+                        <span class="label">Location</span>
+                        <span class="value">North Block, Row D</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Size</span>
+                        <span class="value">4x5m</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Daily Rate</span>
+                        <span class="value amount">UGX 20,000</span>
+                    </div>
+                </div>
+
+                <div class="stall-actions">
+                    <button class="action-btn edit-btn" data-action="edit" title="Edit">
+                        <i class="fas fa-pen"></i> Edit
+                    </button>
+                    <button class="action-btn maintain-btn" data-action="maintain" title="Maintain">
+                        <i class="fas fa-wrench"></i> Maintain
+                    </button>
+                    <button class="action-btn delete-btn" data-action="delete" title="Delete">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="StallManagement.js"></script>
+</body>
+</html>

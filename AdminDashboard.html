@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Market Vendor Management System</title>
+    <link rel="stylesheet" href="AdminDashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <div class="brand">
+                    <img src="pics/Market Vendor Manage.png" alt="MVMS" class="brand-logo">
+                    <div>
+                        <p class="brand-title">MVMS</p>
+                        <p class="brand-subtitle">Mbarara City</p>
+                    </div>
+                </div>
+
+                <div class="admin-profile">
+                    <span class="admin-avatar">J</span>
+                    <div>
+                        <p class="admin-name">John Mugisha</p>
+                        <p class="admin-role">Administrator</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <a href="#" class="menu-item" data-page="overview">
+                    <i class="fas fa-home"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="menu-item" data-page="vendor-management">
+                    <i class="fas fa-users"></i>
+                    <span>Vendor Management</span>
+                    <span class="badge-pill">2</span>
+                </a>
+                <a href="#" class="menu-item" data-page="stall-management">
+                    <i class="fas fa-store"></i>
+                    <span>Stall Management</span>
+                </a>
+                <a href="#" class="menu-item" data-page="payments">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                    <span class="badge-pill">2</span>
+                </a>
+                <a href="#" class="menu-item" data-page="compliance">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Compliance</span>
+                    <span class="badge-pill">2</span>
+                </a>
+                <a href="#" class="menu-item" data-page="financial-reports">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Financial Reports</span>
+                </a>
+                <a href="#" class="menu-item" data-page="announcements">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Announcements</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="logout-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="content-area">
+            <nav class="top-navbar">
+                <div class="navbar-left">
+                    <button class="menu-toggle-btn" id="menuToggleBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="breadcrumb">
+                        <span class="breadcrumb-item">Admin Dashboard</span>
+                        <i class="fas fa-chevron-right"></i>
+                        <span class="breadcrumb-current" id="currentPageBreadcrumb">Overview</span>
+                    </div>
+                </div>
+                <div class="navbar-right">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">1</span>
+                    </button>
+                    <div class="user-profile">
+                        <span class="user-avatar">J</span>
+                        <div class="user-info">
+                            <p class="user-name">John Mugisha</p>
+                            <p class="user-role">ADM001</p>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            <iframe id="contentFrame" src="VendorManagement.html" class="page-iframe"></iframe>
+        </div>
+    </div>
+
+    <script src="AdminDashboard.js"></script>
+</body>
+</html>

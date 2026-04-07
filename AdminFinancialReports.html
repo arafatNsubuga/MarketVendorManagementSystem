@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Reports - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="AdminFinancialReports.css">
+</head>
+<body>
+    <div class="financial-reports-page">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-content">
+                <h1>Financial Reports</h1>
+                <p>Revenue and payment analytics</p>
+            </div>
+            <button class="print-report-btn" onclick="printReport()">
+                <i class="fas fa-print"></i>
+                Print Report
+            </button>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs-section">
+            <div class="tabs-nav">
+                <button class="tab-item active" data-tab="daily-revenue">
+                    Daily Revenue
+                </button>
+                <button class="tab-item" data-tab="vendor-payments">
+                    Vendor Payments
+                </button>
+                <button class="tab-item" data-tab="monthly-summary">
+                    Monthly Summary
+                </button>
+            </div>
+        </div>
+
+        <!-- Daily Revenue Tab -->
+        <div class="tab-content active" id="daily-revenue-tab">
+            <div class="report-header">
+                <h2 class="report-title">Daily Revenue Report — <span id="reportDate">6 Apr 2026</span></h2>
+            </div>
+
+            <!-- Revenue Summary -->
+            <div class="revenue-summary">
+                <div class="total-revenue">
+                    <span class="revenue-label">Total Revenue</span>
+                    <p class="revenue-amount" id="totalRevenue">UGX 1,500,000</p>
+                </div>
+                <div class="summary-stats">
+                    <div class="stat-card">
+                        <span class="stat-value">3</span>
+                        <span class="stat-label">Verified Payments</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">2</span>
+                        <span class="stat-label">Pending</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value">5</span>
+                        <span class="stat-label">Total Bookings</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Revenue by Payment Method -->
+            <div class="revenue-section">
+                <h3 class="section-title">Revenue by Payment Method</h3>
+                <div class="payment-methods" id="paymentMethods">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- All Verified Payments -->
+            <div class="payments-section">
+                <h3 class="section-title">All Verified Payments</h3>
+                <div class="table-responsive">
+                    <table class="payments-table" id="paymentsTable">
+                        <thead>
+                            <tr>
+                                <th>Payment ID</th>
+                                <th>Vendor</th>
+                                <th>Stall</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentsTableBody">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vendor Payments Tab -->
+        <div class="tab-content" id="vendor-payments-tab">
+            <div class="report-header">
+                <h2 class="report-title">Vendor Payment History Report</h2>
+            </div>
+            <div class="vendor-payments-list" id="vendorPaymentsList">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Monthly Summary Tab -->
+        <div class="tab-content" id="monthly-summary-tab">
+            <div id="monthlySummaryContainer">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="AdminFinancialReports.js"></script>
+</body>
+</html>

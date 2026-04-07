@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="AdminAnnouncements.css">
+</head>
+<body>
+    <div class="announcements-page">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-content">
+                <h1>Announcements</h1>
+                <p>Send notices to all vendors</p>
+            </div>
+            <button class="new-announcement-btn" onclick="openCreateDialog()">
+                <i class="fas fa-plus"></i>
+                New Announcement
+            </button>
+        </div>
+
+        <!-- Announcements List -->
+        <div class="announcements-container" id="announcementsList">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Create/Edit Announcement Modal -->
+    <div class="modal-overlay" id="announcementModal" onclick="closeCreateDialog(event)"></div>
+    <div class="modal-dialog" id="announcementDialog">
+        <div class="modal-header">
+            <h2>New Announcement</h2>
+            <button class="close-btn" onclick="closeCreateDialog()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <form class="announcement-form" onsubmit="saveAnnouncement(event)">
+            <div class="form-group">
+                <label for="titleInput">Title</label>
+                <input type="text" id="titleInput" placeholder="Enter announcement title" required>
+            </div>
+
+            <div class="form-group">
+                <label for="contentInput">Message</label>
+                <textarea id="contentInput" placeholder="Enter announcement message" rows="5" required></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="categorySelect">Category</label>
+                    <select id="categorySelect" required>
+                        <option value="">Select category</option>
+                        <option value="announcement">Announcement</option>
+                        <option value="closure">Closure</option>
+                        <option value="rule">Rule</option>
+                        <option value="event">Event</option>
+                        <option value="notice">Notice</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="prioritySelect">Priority</label>
+                    <select id="prioritySelect" required>
+                        <option value="normal">Normal</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" onclick="closeCreateDialog()">Cancel</button>
+                <button type="submit" class="btn-save">Create Announcement</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="AdminAnnouncements.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - Market Vendor Management System</title>
+    <link rel="stylesheet" href="mydashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="welcome-header">
+                <div class="welcome-text">
+                    <p class="welcome-label">Welcome back,</p>
+                    <h1 class="welcome-name">Sarah Nakato</h1>
+                    <p class="welcome-location">Nakato Fresh Produce · Stall A-12</p>
+                </div>
+                <div class="welcome-badges">
+                    <span class="badge badge-success">
+                        <i class="fas fa-check-circle"></i> Account Active
+                    </span>
+                    <span class="badge badge-info">
+                        <i class="fas fa-map-marker-alt"></i> Mbarara City Market
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats Cards -->
+        <section class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-teal">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-label">My Stall</h3>
+                    <p class="stat-value">A-12</p>
+                    <p class="stat-detail">Block A · 3x4m</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-blue">
+                    <i class="fas fa-calendar"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-label">Active Bookings</h3>
+                    <p class="stat-value">2</p>
+                    <p class="stat-detail">Confirmed</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-green">
+                    <i class="fas fa-money-bill"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-label">Total Paid</h3>
+                    <p class="stat-value">UGX 870K</p>
+                    <p class="stat-detail">All time</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon stat-icon-orange">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-label">Unread Notices</h3>
+                    <p class="stat-value">2</p>
+                    <p class="stat-detail">Tap to view</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Bookings Section -->
+        <section class="bookings-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="fas fa-calendar-check"></i>
+                    <h2>My Recent Bookings</h2>
+                </div>
+                <a href="#" class="link-button">Book New Stall →</a>
+            </div>
+
+            <div class="bookings-list">
+                <div class="booking-item">
+                    <div class="booking-main">
+                        <div class="booking-stall">
+                            <span class="booking-stall-id">A-12</span>
+                            <span class="booking-location">Main Block, Row A</span>
+                        </div>
+                        <div class="booking-dates">
+                            <p class="date-range">1 Mar 2025 — 31 Mar 2025 <span class="duration">(30 days)</span></p>
+                            <p class="payment-method">MTN Mobile Money</p>
+                        </div>
+                    </div>
+                    <div class="booking-amount">
+                        <p class="amount">UGX 450,000</p>
+                        <span class="badge-confirmed">confirmed</span>
+                    </div>
+                </div>
+
+                <div class="booking-item">
+                    <div class="booking-main">
+                        <div class="booking-stall">
+                            <span class="booking-stall-id">A-12</span>
+                            <span class="booking-location">Main Block, Row A</span>
+                        </div>
+                        <div class="booking-dates">
+                            <p class="date-range">1 Feb 2025 — 28 Feb 2025 <span class="duration">(28 days)</span></p>
+                            <p class="payment-method">MTN Mobile Money</p>
+                        </div>
+                    </div>
+                    <div class="booking-amount">
+                        <p class="amount">UGX 420,000</p>
+                        <span class="badge-confirmed">confirmed</span>
+                    </div>
+                </div>
+
+                <div class="booking-item">
+                    <div class="booking-main">
+                        <div class="booking-stall">
+                            <span class="booking-stall-id">A-12</span>
+                            <span class="booking-location">Main Block, Row A</span>
+                        </div>
+                        <div class="booking-dates">
+                            <p class="date-range">15 Jan 2025 — 31 Jan 2025 <span class="duration">(17 days)</span></p>
+                            <p class="payment-method">MTN Mobile Money</p>
+                        </div>
+                    </div>
+                    <div class="booking-amount">
+                        <p class="amount">UGX 240,000</p>
+                        <span class="badge-confirmed">confirmed</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Announcements Section -->
+        <section class="announcements-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="fas fa-bullhorn"></i>
+                    <h2>Unread Announcements</h2>
+                </div>
+                <a href="#" class="link-button">View All →</a>
+            </div>
+
+            <div class="announcements-list">
+                <div class="announcement-item announcement-unread">
+                    <div class="announcement-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="announcement-content">
+                        <h3 class="announcement-title">Market Maintenance Notice</h3>
+                        <p class="announcement-message">The market will undergo routine maintenance on April 10-12, 2025. Please plan accordingly.</p>
+                        <p class="announcement-time">2 hours ago</p>
+                    </div>
+                    <div class="announcement-status">
+                        <span class="unread-dot"></span>
+                    </div>
+                </div>
+
+                <div class="announcement-item announcement-unread">
+                    <div class="announcement-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="announcement-content">
+                        <h3 class="announcement-title">Payment Due Reminder</h3>
+                        <p class="announcement-message">Your May stall booking payment is due by May 1st, 2025. Pay now to avoid suspension.</p>
+                        <p class="announcement-time">1 day ago</p>
+                    </div>
+                    <div class="announcement-status">
+                        <span class="unread-dot"></span>
+                    </div>
+                </div>
+
+                <div class="announcement-item">
+                    <div class="announcement-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="announcement-content">
+                        <h3 class="announcement-title">New Premium Features Available</h3>
+                        <p class="announcement-message">Upgrade your account to unlock priority booking and advanced analytics for your stall.</p>
+                        <p class="announcement-time">3 days ago</p>
+                    </div>
+                    <div class="announcement-status">
+                    </div>
+                </div>
+
+                <div class="announcement-item">
+                    <div class="announcement-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="announcement-content">
+                        <h3 class="announcement-title">Market Event - Spring Festival</h3>
+                        <p class="announcement-message">Join us for the annual Spring Festival on May 15-17. Special discounts for all vendors!</p>
+                        <p class="announcement-time">1 week ago</p>
+                    </div>
+                    <div class="announcement-status">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="mydashboard.js"></script>
+</body>
+</html>

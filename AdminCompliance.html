@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Tracking - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="AdminCompliance.css">
+</head>
+<body>
+    <div class="compliance-page">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-content">
+                <h1>Compliance Tracking</h1>
+                <p>Monitor vendor document compliance</p>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-section">
+            <div class="summary-card compliant-card">
+                <div class="card-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Compliant Vendors</div>
+                    <p class="card-value" id="compliantCount">4</p>
+                </div>
+            </div>
+
+            <div class="summary-card expiring-card">
+                <div class="card-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Expiring Soon</div>
+                    <p class="card-value" id="expiringCount">1</p>
+                </div>
+            </div>
+
+            <div class="summary-card non-compliant-card">
+                <div class="card-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="card-content">
+                    <div class="card-label">Non-Compliant</div>
+                    <p class="card-value" id="nonCompliantCount">1</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">
+                    All <span class="count" id="allCount">(6)</span>
+                </button>
+                <button class="filter-tab" data-filter="compliant">
+                    Compliant <span class="count" id="compliantTabCount">(4)</span>
+                </button>
+                <button class="filter-tab" data-filter="expiring">
+                    Expiring Soon <span class="count" id="expiringTabCount">(1)</span>
+                </button>
+                <button class="filter-tab" data-filter="non-compliant">
+                    Non-Compliant <span class="count" id="nonCompliantTabCount">(1)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by vendor name, business type, or ID...">
+            </div>
+        </div>
+
+        <!-- Compliance Status Section -->
+        <div class="compliance-status-section">
+            <h2 class="section-title">Vendor Compliance Status</h2>
+            
+            <div class="vendors-list" id="vendorsList">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="AdminCompliance.js"></script>
+</body>
+</html>

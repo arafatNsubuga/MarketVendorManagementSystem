@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Compliance - MVMS</title>
+    <link rel="stylesheet" href="Compliance.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="compliance-container">
+        <div class="compliance-header">
+            <div class="header-content">
+                <h1>My Compliance Status</h1>
+                <p>Track and renew your compliance documents</p>
+            </div>
+        </div>
+
+        <div class="status-grid">
+            <div class="status-card">
+                <div class="status-card-top">
+                    <div>
+                        <h3>Business License</h3>
+                        <span class="status-id">BL-2024-001</span>
+                    </div>
+                    <span class="status-badge valid">valid</span>
+                </div>
+                <div class="status-details">
+                    <i class="fas fa-calendar-day"></i>
+                    <span>Expires: 31 Dec 2025</span>
+                </div>
+            </div>
+
+            <div class="status-card alert-card">
+                <div class="status-card-top">
+                    <div>
+                        <h3>Health Certificate</h3>
+                        <span class="status-id">HC-2024-089</span>
+                    </div>
+                    <span class="status-badge expiring">expiring</span>
+                </div>
+                <div class="status-details">
+                    <i class="fas fa-calendar-day"></i>
+                    <span>Expires: 15 Jun 2025</span>
+                </div>
+                <div class="renew-alert">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Renew within 7 days to avoid suspension</span>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <div class="status-card-top">
+                    <div>
+                        <h3>Government ID</h3>
+                        <span class="status-id">CM90020001234A</span>
+                    </div>
+                    <span class="status-badge valid">valid</span>
+                </div>
+                <div class="status-details">
+                    <i class="fas fa-calendar-day"></i>
+                    <span>Expires: 1 Jan 2030</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="renewal-panel">
+            <div class="panel-header">
+                <div>
+                    <h2>Upload / Renew Documents</h2>
+                </div>
+            </div>
+
+            <div class="upload-grid">
+                <div class="upload-card" data-doc="business-license">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3>Business License</h3>
+                    <p>PDF, JPG, PNG — Max 5MB</p>
+                    <button class="upload-btn" data-input="business-license">Upload New</button>
+                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="business-license" class="file-input" hidden>
+                </div>
+
+                <div class="upload-card warning-card" data-doc="health-certificate">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3>Health Certificate</h3>
+                    <p>PDF, JPG, PNG — Max 5MB</p>
+                    <button class="upload-btn" data-input="health-certificate">Upload New</button>
+                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="health-certificate" class="file-input" hidden>
+                </div>
+
+                <div class="upload-card" data-doc="government-id">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3>Government ID</h3>
+                    <p>PDF, JPG, PNG — Max 5MB</p>
+                    <button class="upload-btn" data-input="government-id">Upload New</button>
+                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" id="government-id" class="file-input" hidden>
+                </div>
+            </div>
+        </div>
+
+        <div class="notes-card">
+            <h3>Compliance Notes</h3>
+            <p>Keep your documents updated to avoid account suspension. Upload valid, clear copies and ensure expiry dates are visible for faster review.</p>
+        </div>
+    </div>
+
+    <script src="Compliance.js"></script>
+</body>
+</html>

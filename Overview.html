@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Overview.css">
+</head>
+<body>
+    <div class="overview-page">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-content">
+                <h1>Dashboard Overview</h1>
+                <p>Mbarara City Market — Real-time summary</p>
+            </div>
+            <div class="header-date" id="currentDate">Monday, 6 April 2026</div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="summary-card active-vendors">
+                <div class="card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="card-content">
+                    <p class="card-label">Active Vendors</p>
+                    <h3 class="card-value">3</h3>
+                    <p class="card-subtitle">2 pending approval</p>
+                </div>
+            </div>
+
+            <div class="summary-card stalls-occupied">
+                <div class="card-icon">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div class="card-content">
+                    <p class="card-label">Stalls Occupied</p>
+                    <h3 class="card-value">3/8</h3>
+                    <p class="card-subtitle">Across all blocks</p>
+                </div>
+            </div>
+
+            <div class="summary-card total-revenue">
+                <div class="card-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="card-content">
+                    <p class="card-label">Total Revenue</p>
+                    <h3 class="card-value">UGX 1.5M</h3>
+                    <p class="card-subtitle">Verified payments</p>
+                </div>
+            </div>
+
+            <div class="summary-card non-compliant">
+                <div class="card-icon">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <div class="card-content">
+                    <p class="card-label">Non-Compliant</p>
+                    <h3 class="card-value">1</h3>
+                    <p class="card-subtitle">Documents expired</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Vendor Approvals Section -->
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-title-wrapper">
+                    <i class="fas fa-clock"></i>
+                    <h2>Pending Vendor Approvals (2)</h2>
+                </div>
+                <a href="#" class="view-all-link">View All Vendors →</a>
+            </div>
+
+            <div class="pending-vendors-list" id="pendingVendorsList">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Recent Payments Section -->
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Recent Payments</h2>
+                <a href="#" class="view-all-link">View All →</a>
+            </div>
+
+            <div class="recent-payments-list" id="recentPaymentsList">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="Overview.js"></script>
+</body>
+</html>
